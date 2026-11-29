@@ -51,7 +51,7 @@ jobs:
     needs: scope
     if: needs.scope.outputs.required == 'true' && github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.user.login == github.repository_owner || (github.event.pull_request.user.login == 'dependabot[bot]' && needs.scope.outputs.dependency_only == 'true'))
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     env:
       NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
       NEXT_PUBLIC_THEME: insignificantia
@@ -66,6 +66,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '22'
@@ -79,14 +80,16 @@ jobs:
           yarn export
           yarn perf:page-data
           node scripts/maintenance/site-artifact-audit.cjs
-      - name: Download published snapshot for pruning simulation
+      - name: Find a comparison baseline for pruning simulation
+        id: pruning-baseline
         if: ${{ hashFiles('pruning-plan.json') != '' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
-            await require('./scripts/maintenance/download-pruning-baseline.cjs')({github, context})
+            const result = await require('./scripts/maintenance/download-pruning-baseline.cjs')({github, context})
+            core.setOutput('needs_build', String(result.needsBuild))
       - name: Extract public baseline safely
-        if: ${{ hashFiles('pruning-plan.json') != '' }}
+        if: ${{ hashFiles('pruning-plan.json') != '' && steps.pruning-baseline.outputs.needs_build == 'false' }}
         run: |
           python - <<'PYTHON'
           import pathlib, tarfile, zipfile
@@ -100,6 +103,23 @@ jobs:
                       raise ValueError('Unsafe public artifact entry')
               t.extractall('.tmp/pruning-baseline', filter='data')
           PYTHON
+      - name: Rebuild exact PR base when Pages artifacts have expired
+        if: ${{ hashFiles('pruning-plan.json') != '' && steps.pruning-baseline.outputs.needs_build == 'true' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          baseline_source=$(mktemp -d "$RUNNER_TEMP/pruning-base.XXXXXX")
+          cleanup() { git worktree remove --force "$baseline_source"; }
+          trap cleanup EXIT
+          git worktree add --detach "$baseline_source" "$BASE_SHA"
+          (
+            cd "$baseline_source"
+            yarn install --frozen-lockfile
+            yarn export
+          )
+          test -f "$baseline_source/out/index.html"
+          mkdir -p .tmp/pruning-baseline
+          cp -a "$baseline_source/out/." .tmp/pruning-baseline/
       - name: Install CJK fonts for realistic browser screenshots
         if: ${{ hashFiles('pruning-plan.json') != '' }}
         run: |
@@ -117,6 +137,7 @@ jobs:
           path: |
             .perf/pruning-smoke.json
             .perf/pruning-screenshots
+            .tmp/pruning-baseline-meta.json
           retention-days: 7
           if-no-files-found: warn
 

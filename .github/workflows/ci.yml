@@ -44,6 +44,7 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: node scripts/maintenance/dependabot-policy.cjs
       - run: node scripts/maintenance/security-surface-check.cjs
+      - run: node --test scripts/maintenance/test_pruning_baseline.cjs
       - run: node scripts/maintenance/vendored-resource-audit.cjs --offline
       - run: node scripts/maintenance/cache-selftest.cjs
       - run: node scripts/maintenance/lighthouse-smoke.cjs

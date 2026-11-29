@@ -52,7 +52,7 @@ async function capture(browser, origin, route, mobile) {
   return { ...metrics, errors: [...new Set(errors)], missing: [...new Set(missing)], screenshot: image, screenshotHash: digest(image) }
 }
 async function main() {
-  assert(fs.existsSync(path.join(baseline, 'index.html')), 'Published baseline was not downloaded')
+  assert(fs.existsSync(path.join(baseline, 'index.html')), 'Comparison baseline was not downloaded or rebuilt')
   fs.cpSync(baseline, simulation, { recursive: true })
   let removedBytes = 0
   for (const asset of plan.assets) {
@@ -66,7 +66,7 @@ async function main() {
   }
   const servers = await Promise.all([baseline, simulation, candidate].map(serve))
   let browser
-  const report = { simulatedRemovedBytes: removedBytes, checks: [] }
+  const report = { baseline: JSON.parse(fs.readFileSync('.tmp/pruning-baseline-meta.json', 'utf8')), simulatedRemovedBytes: removedBytes, checks: [] }
   fs.mkdirSync('.perf/pruning-screenshots', { recursive: true })
   const routes = ['/', '/archive', '/archive/year/2026/page/1', '/category/WPD%20Archive', '/category/WPD%20Archive/page/2', '/article/make-two-demos-using-ai-from-scratch', '/about', '/design-guide', '/content-rights.html', '/privacy.html']
   try {
