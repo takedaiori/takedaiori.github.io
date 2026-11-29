@@ -33,7 +33,6 @@
 | ioredis、lib/cache/redis_cache.js | 可选 Redis 服务端缓存 | 当前 Pages 未配置 REDIS_URL；需确认未来服务器是否使用，内存/文件缓存不能等同于跨实例 Redis |
 | @vercel/functions、lib/cache/vercel_cache.js | Vercel 平台缓存接口 | 对 Netlify/Pages 可能不启用，但须核验缓存适配器选择和未来平台需求后决定 |
 | @vercel/analytics、ExternalPlugins.js | Vercel 访客统计，按配置动态导入 | 当前使用的是 Cloudflare Analytics；如不保留 Vercel 统计可单独裁剪；保留 Cloudflare beacon |
-| @waline/client、WalineComponent、RecentCommentListForExample | Waline 评论和最近评论列表，包含静态 CSS 导入 | 未见当前展示不等于无隐式加载，需检查 Notion 配置、组件入口与文章页 |
 | react-facebook、FacebookPage | Facebook 页面插件 | 确认无页面引用且不再需要后才能删除 SDK/封装 |
 | 邮件订阅与 @notionhq/client | Mailchimp 订阅、Notion 评论 API | 写接口目前默认关闭；与读取正文的 notion-client 不是同一个包，不能混删 |
 

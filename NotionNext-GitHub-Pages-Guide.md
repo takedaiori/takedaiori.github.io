@@ -326,7 +326,7 @@ Workspace ownership validation、Published-only 数据边界、Webhook HMAC、�
 | 能力                  | 默认建议   | 说明                                                           |
 |-----------------------|------------|----------------------------------------------------------------|
 | Search                | 可选       | 首版可隐藏入口；未来恢复时复用原生能力                         |
-| Comments              | 可选       | GitHub Pages 无自建 API；推荐 Giscus 或独立 Twikoo/Waline 后端 |
+| Comments              | 可选       | GitHub Pages 无自建 API；推荐 Giscus 或独立 Twikoo/Artalk 后端 |
 | Animations            | 可选       | 前端静态能力；注意 reduced-motion                              |
 | Auth/Dashboard        | 通常不需要 | 如果未展示，可以保留但不要把它当静态站后端                     |
 | AI/Chat/Ads/Music/PET | 通常关闭   | 保持配置关闭即可，不必为仓库洁癖主动删除                       |
