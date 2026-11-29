@@ -9,8 +9,18 @@ module.exports = async ({ github, context }) => {
     const response = await github.rest.actions.downloadArtifact({ ...context.repo, artifact_id: artifact.id, archive_format: 'zip' })
     fs.mkdirSync('.tmp', { recursive: true })
     fs.writeFileSync('.tmp/pruning-baseline.zip', Buffer.from(response.data))
-    console.log(`Published baseline: run ${run.id}, commit ${run.head_sha}`)
-    return
+    fs.writeFileSync('.tmp/pruning-baseline-meta.json', JSON.stringify({ source: 'pages-artifact', runId: run.id, commit: run.head_sha }))
+    console.log(`Pages workflow baseline: run ${run.id}, commit ${run.head_sha}`)
+    return { needsBuild: false }
   }
-  throw Error('No unexpired successful Pages artifact exists; cannot claim before/after validation.')
+  // Artifact expiry must not disable browser comparison. Build the exact trusted
+  // PR base instead; never substitute the candidate output as its own baseline.
+  const base = context.payload?.pull_request?.base
+  if (!/^[a-f0-9]{40}$/.test(base?.sha || '') || base?.ref !== 'main' || base?.repo?.full_name !== `${context.repo.owner}/${context.repo.repo}`) {
+    throw Error('No Pages artifact and no verified main PR base; cannot build a comparison baseline.')
+  }
+  fs.mkdirSync('.tmp', { recursive: true })
+  fs.writeFileSync('.tmp/pruning-baseline-meta.json', JSON.stringify({ source: 'rebuilt-pr-base', commit: base.sha }))
+  console.log(`No unexpired Pages artifact; require a separate baseline build at PR base ${base.sha}`)
+  return { needsBuild: true }
 }

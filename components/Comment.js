@@ -20,7 +20,6 @@ const Comment = ({ frontMatter, className }) => {
 
   const COMMENT_ARTALK_SERVER = siteConfig('COMMENT_ARTALK_SERVER')
   const COMMENT_TWIKOO_ENV_ID = siteConfig('COMMENT_TWIKOO_ENV_ID')
-  const COMMENT_WALINE_SERVER_URL = siteConfig('COMMENT_WALINE_SERVER_URL')
   const COMMENT_VALINE_APP_ID = siteConfig('COMMENT_VALINE_APP_ID')
   const COMMENT_GISCUS_REPO = siteConfig('COMMENT_GISCUS_REPO')
   const COMMENT_CUSDIS_APP_ID = siteConfig('COMMENT_CUSDIS_APP_ID')
@@ -121,12 +120,6 @@ const Comment = ({ frontMatter, className }) => {
             </div>
           )}
 
-          {COMMENT_WALINE_SERVER_URL && (
-            <div key='Waline'>
-              <WalineComponent />
-            </div>
-          )}
-
           {COMMENT_VALINE_APP_ID && (
             <div key='Valine' name='reply'>
               <ValineComponent path={frontMatter.id} />
@@ -176,13 +169,6 @@ const Comment = ({ frontMatter, className }) => {
     </div>
   )
 }
-
-const WalineComponent = dynamic(
-  () => {
-    return import('@/components/WalineComponent')
-  },
-  { ssr: false }
-)
 
 const CusdisComponent = dynamic(
   () => {
