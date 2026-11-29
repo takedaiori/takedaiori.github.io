@@ -1,0 +1,27 @@
+{
+  "advisory": "GHSA-crj3-q72p-ggqm",
+  "version": "3.16.2",
+  "files": [
+    {
+      "path": "dist/slim.js",
+      "original": "5fcecbcd7d4d435b716da6cb98df4d1b5cdaacf92c30cbea33093fc369fd5c53",
+      "patched": "0a5cdceb8848dab07cb9e9dc9974cd8d2502e78f5c9c5c3abcc3b0c0d8153146"
+    },
+    {
+      "path": "dist/component.js",
+      "original": "31f02e1e4cf9c212be3a6bf2ca3acfbab27c28e997dc5a2247359e2551e1b0d9",
+      "patched": "efa2d4b7970e544a32411ce4f4307c19a2d10ca990cfe08ee8e225939a6da3c3"
+    },
+    {
+      "path": "dist/waline.js",
+      "original": "4d59a26e66f97a08691aed9f96310f77d3f3dace69e42de276f7fe3dffde198d",
+      "patched": "02f53ccb020e3e76ddace9a6594c950808c3decd640cda1abdc6f68e7f349e1f"
+    },
+    {
+      "path": "dist/waline.umd.js",
+      "original": "51dc69d53064f24ab24efe98c5499536a187d200b657828c8f02a9fbed216174",
+      "patched": "c0011645727535971623af137e36a330385e61b54e9e0ab95247ea6d4790ae30"
+    }
+  ],
+  "purifierSha256": "84ebab629e420dc2b7c1e87df880e915df2834c5a8f0494bfbb077fed333fb32"
+}

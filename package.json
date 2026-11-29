@@ -60,7 +60,7 @@
     "translate:check": "node scripts/translate/index.js --check-drift",
     "translate:backfill": "node scripts/translate/index.js --backfill",
     "translate:diagnose": "node scripts/translate/index.js --diagnose",
-    "postinstall": "node scripts/maintenance/patch-deepmerge.cjs && node scripts/maintenance/patch-minimatch.cjs"
+    "postinstall": "node scripts/maintenance/patch-deepmerge.cjs && node scripts/maintenance/patch-minimatch.cjs && node scripts/maintenance/patch-waline.cjs"
   },
   "dependencies": {
     "@clerk/localizations": "^3.37.11",
@@ -87,7 +87,8 @@
     "react-facebook": "^8.1.4",
     "react-hotkeys-hook": "^4.6.2",
     "react-notion-x": "7.12.1",
-    "react-tweet-embed": "~2.0.0"
+    "react-tweet-embed": "~2.0.0",
+    "dompurify": "3.5.0"
   },
   "devDependencies": {
     "@lhci/cli": "^0.16.1",
@@ -99,7 +100,7 @@
     "@types/react": "18.3.10",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
-    "@waline/client": "^3.16.2",
+    "@waline/client": "3.16.2",
     "autoprefixer": "^10.7.0",
     "cross-env": "^7.0.3",
     "eslint": "^8.57.1",
