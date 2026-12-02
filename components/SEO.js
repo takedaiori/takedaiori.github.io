@@ -374,7 +374,7 @@ const getIsoTime = value => {
  * @param {*} router
  */
 const getSEOMeta = (props, router, locale) => {
-  const { post, siteInfo, tag, category, page } = props
+  const { post, siteInfo, tag, category, page, archiveYear } = props
   const keyword = router?.query?.s
 
   const TITLE = siteConfig('TITLE')
@@ -395,6 +395,16 @@ const getSEOMeta = (props, router, locale) => {
         slug: 'archive',
         type: 'website'
       }
+    case '/archive/year/[year]/page/[page]': {
+      const year = archiveYear || router?.query?.year
+      return {
+        title: `${year || locale.NAV.ARCHIVE} | ${siteInfo?.title || TITLE}`,
+        description: siteInfo?.description,
+        image: siteInfo?.pageCover,
+        slug: `archive/year/${year}/page/${page || router?.query?.page || 1}`,
+        type: 'website'
+      }
+    }
     case '/page/[page]':
       return {
         title: `${page} | Page | ${siteInfo?.title}`,

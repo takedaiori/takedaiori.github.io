@@ -1,3 +1,4 @@
+import { compactListPageData } from '@/lib/utils/listPageData'
 import BLOG from '@/blog.config'
 import { getDataFromCache } from '@/lib/cache/cache_manager'
 import { siteConfig } from '@/lib/config'
@@ -42,7 +43,7 @@ export async function getStaticProps({ params: { keyword }, locale }) {
   }
   props.keyword = keyword
   return {
-    props,
+    props: compactListPageData(props, siteConfig('THEME', BLOG.THEME, props.NOTION_CONFIG), siteConfig('CUSTOM_RIGHT_CLICK_CONTEXT_MENU', false, props.NOTION_CONFIG), { keepSearchResults: true }),
     revalidate: process.env.EXPORT
       ? undefined
       : siteConfig(
