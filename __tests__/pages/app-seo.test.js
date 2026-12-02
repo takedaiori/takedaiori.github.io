@@ -35,13 +35,19 @@ describe('metadata during dynamic theme loading', () => {
   it.each([
     ['/category/[category]', { category: '知行合一' }, '/category/知行合一'],
     ['/tag/[tag]', { tag: '工具' }, '/tag/工具'],
-    ['/category/[category]/page/[page]', { category: '知行合一', page: 2 }, '/category/知行合一/page/2']
+    ['/category/[category]/page/[page]', { category: '知行合一', page: 2 }, '/category/知行合一/page/2'],
+    ['/archive/year/[year]/page/[page]', { year: '2026', archiveYear: '2026', page: 2 }, '/archive/year/2026/page/2'],
+    ['/archive/year/[year]/page/[page]', { year: '2024', page: 1 }, '/archive/year/2024/page/1']
   ])('keeps canonical and Open Graph metadata for %s', (route, fields, path) => {
     useRouter.mockReturnValue({ route, pathname: route, asPath: path, query: fields })
     const { container } = render(<MyApp Component={() => null} pageProps={{
       ...fields,
       siteInfo: { title: 'Insignificantia.', description: 'Blog', pageCover: '/cover.png' }
     }} />)
+    if (fields.year) {
+      expect(container.querySelector('title')).toHaveTextContent(`${fields.year} | Insignificantia.`)
+      expect(container.querySelector('meta[property="og:title"]')).toHaveAttribute('content', `${fields.year} | Insignificantia.`)
+    }
     expect(container.querySelector('[data-testid="theme-loading"]')).toBeInTheDocument()
     expect(container.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href', new URL(path, 'https://takedaiori.github.io').href

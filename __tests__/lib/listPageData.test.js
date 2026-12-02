@@ -26,3 +26,26 @@ test('keeps notice link destinations while excluding unrelated site links', () =
   ] }
   expect(compactListPageData(props, 'insignificantia').allLinkPages).toEqual([props.allLinkPages[0]])
 })
+
+test('keeps search matches, homepage cards and optional navigation without duplicate indexes', () => {
+  const posts = [
+    { id: 'a', title: 'Alpha', summary: 'first summary', category: ['Games'], tags: ['AI'], results: ['matched excerpt'] },
+    { id: 'b', title: 'Beta', summary: 'second summary', category: ['Food'], tags: ['Cooking'] }
+  ]
+  const props = { allPages: posts, posts, latestPosts: posts, siteInfo: { title: 'Blog' },
+    allNavPages: posts, allLinkPages: posts }
+  const result = compactListPageData(props, 'insignificantia')
+  const search = (items, query) => items.filter(p =>
+    [p.title, p.summary, ...(p.category || []), ...(p.tags || [])].join(' ').toLowerCase().includes(query)
+  ).map(p => p.id)
+  for (const term of ['alpha', 'summary', 'games', 'cooking']) {
+    expect(search(result.posts, term)).toEqual(search(posts, term))
+  }
+  expect(result.posts[0].results).toEqual(['matched excerpt'])
+  expect(result.latestPosts).toBe(posts)
+  expect(result.siteInfo).toBe(props.siteInfo)
+  expect(result.allPages).toBeUndefined()
+  expect(props.allPages).toBe(posts)
+  expect(compactListPageData(props, 'insignificantia', true).allNavPages).toHaveLength(2)
+  expect(compactListPageData(props, 'other')).toBe(props)
+})
