@@ -34,7 +34,8 @@ test('keeps search matches, homepage cards and optional navigation without dupli
   ]
   const props = { allPages: posts, posts, latestPosts: posts, siteInfo: { title: 'Blog' },
     allNavPages: posts, allLinkPages: posts }
-  const result = compactListPageData(props, 'insignificantia')
+  const result = compactListPageData(props, 'insignificantia', false, { keepSearchResults: true })
+  expect(compactListPageData(props, 'insignificantia').posts[0].results).toBeUndefined()
   const search = (items, query) => items.filter(p =>
     [p.title, p.summary, ...(p.category || []), ...(p.tags || [])].join(' ').toLowerCase().includes(query)
   ).map(p => p.id)

@@ -41,7 +41,7 @@ export async function getStaticProps({ params: { keyword, page }, locale }) {
   props.page = page
   delete props.allPages
   return {
-    props: compactListPageData(props, siteConfig('THEME', BLOG.THEME, props.NOTION_CONFIG), siteConfig('CUSTOM_RIGHT_CLICK_CONTEXT_MENU', false, props.NOTION_CONFIG)),
+    props: compactListPageData(props, siteConfig('THEME', BLOG.THEME, props.NOTION_CONFIG), siteConfig('CUSTOM_RIGHT_CLICK_CONTEXT_MENU', false, props.NOTION_CONFIG), { keepSearchResults: true }),
     revalidate: process.env.EXPORT
       ? undefined
       : siteConfig(
