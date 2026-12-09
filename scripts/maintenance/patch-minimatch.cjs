@@ -17,24 +17,32 @@ function patch(directory) {
   fs.writeFileSync(file, source + suffix)
 }
 function patchGlob(directory) {
-  const version = JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8')).version
-  const entries = require('../../patches/glob-minimatch-compatibility.json').filter(entry => entry.version === version)
-  if (entries.length !== 2) throw Error('Review glob compatibility for changed upstream version')
-  for (const entry of entries) {
-    const file = path.join(directory, entry.file)
-    const source = fs.readFileSync(file, 'utf8')
-    if (digest(source) === entry.patched) continue
-    const fixed = source.replace('var rawGlob = pn._glob', 'var rawGlob = pn._glob || pn.pattern').replaceAll('e.match(pn)', 'pn.test(e)').replace("isAbsolute(pattern.join('/'))", "isAbsolute(pattern.map(function (p) { return p === minimatch.GLOBSTAR ? '**' : p }).join('/'))")
-    if (digest(source) !== entry.original || digest(fixed) !== entry.patched) throw Error('Unexpected glob source')
-    fs.writeFileSync(file, fixed)
+  const metadata = JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8'))
+  if (metadata.version !== '14.0.6') throw Error('Review glob compatibility for changed upstream version')
+  const file = path.join(directory, 'dist/commonjs/index.min.js')
+  const source = fs.readFileSync(file, 'utf8')
+  const adapter = `
+
+// Retain the callback interface used by legacy build tools.
+const upstreamGlob = module.exports
+function globCompat(pattern, options, callback) {
+  if (typeof options === 'function') {
+    callback = options
+    options = undefined
   }
+  const result = upstreamGlob.glob(pattern, options)
+  if (callback === undefined) return result
+  result.then(files => callback(null, files), error => callback(error))
+}
+module.exports = Object.defineProperties(globCompat, Object.getOwnPropertyDescriptors(upstreamGlob))
+`
+  const original = source.endsWith(adapter) ? source.slice(0, -adapter.length) : source
+  if (digest(original) !== 'af628972a0c7868f99d08fe9ca05ebe84680044b2d92baea7e9c6c174d7d2640') throw Error('Unexpected glob source')
+  if (original === source) fs.writeFileSync(file, source + adapter)
 }
 function patchInstalled() {
   patch(path.dirname(require.resolve('minimatch/package.json')))
-  const directories = new Set([path.dirname(require.resolve('glob/package.json'))])
-  const next = path.dirname(require.resolve('@next/eslint-plugin-next/package.json'))
-  directories.add(path.dirname(require.resolve('glob/package.json', { paths: [next] })))
-  for (const directory of directories) patchGlob(directory)
+  patchGlob(path.dirname(require.resolve('glob/package.json')))
 }
 module.exports = { patch, patchGlob }
 if (require.main === module) {
