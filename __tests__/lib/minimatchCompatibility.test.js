@@ -89,7 +89,7 @@ test('glob adaptation is idempotent and rejects unknown files', () => {
   try {
     fs.cpSync(path.dirname(require.resolve('glob/package.json')), directory, { recursive: true })
     expect(() => patchGlob(directory)).not.toThrow()
-    fs.appendFileSync(path.join(directory, 'sync.js'), '\n// unknown change\n')
+    fs.appendFileSync(path.join(directory, 'dist/commonjs/index.min.js'), '\n// unknown change\n')
     expect(() => patchGlob(directory)).toThrow('Unexpected glob source')
   } finally { fs.rmSync(directory, { recursive: true, force: true }) }
 })
