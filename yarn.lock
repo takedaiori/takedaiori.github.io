@@ -460,10 +460,10 @@
   resolved "https://registry.npmjs.org/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
-"@clerk/backend@^2.33.9":
-  version "2.33.9"
-  resolved "https://registry.yarnpkg.com/@clerk/backend/-/backend-2.33.9.tgz#be3b89cae5de04fd3ae079df84f4b97262a67961"
-  integrity sha512-W9PQO3oTVmqtcwFspG16PwzO7q/C9uvtLof38B1ZwnDLX+iAuCBy4jtKYxRgOChmzq5owOhNVXG2Uhlykod12A==
+"@clerk/backend@^2.35.0":
+  version "2.35.0"
+  resolved "https://registry.yarnpkg.com/@clerk/backend/-/backend-2.35.0.tgz#e8ff0232e7fddd967ea42aacc5f46b9c5e4f4043"
+  integrity sha512-0tduKDKpl8dtWo05jb2MkY2yogO3dsk3Ej/t8RPLLrdaSL9uN9C79jhgJpeZ7EqmH/jVgsHHEa8NlifrcANNGg==
   dependencies:
     "@clerk/shared" "^3.48.1"
     "@clerk/types" "^4.101.29"
@@ -485,12 +485,12 @@
   dependencies:
     "@clerk/types" "^4.101.29"
 
-"@clerk/nextjs@6.39.9":
-  version "6.39.9"
-  resolved "https://registry.yarnpkg.com/@clerk/nextjs/-/nextjs-6.39.9.tgz#8cb7aad2eedebfc39944cb69e492c47b8fff8f87"
-  integrity sha512-THAgomBL+kP2YbRQO5u31zzXut91UpGZ0OuABHNpw5HQbQdzT52wiaEdjcw+fvTjstUOKGe/KXEkUMtR529+5w==
+"@clerk/nextjs@6.39.11":
+  version "6.39.11"
+  resolved "https://registry.yarnpkg.com/@clerk/nextjs/-/nextjs-6.39.11.tgz#589a8aeac6465e77846591bddab65339550b36c6"
+  integrity sha512-7AofBBq1W8qZPQ3uAFpagHRVM1SaP2ZctgKMtcLlBb4diTXISqgNsUn9ymGIP0F58Mdxss501i1+1h0II54IEg==
   dependencies:
-    "@clerk/backend" "^2.33.9"
+    "@clerk/backend" "^2.35.0"
     "@clerk/clerk-react" "^5.61.12"
     "@clerk/shared" "^3.48.1"
     "@clerk/types" "^4.101.29"
