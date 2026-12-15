@@ -102,8 +102,7 @@ test('long wildcard compilation completes within a bounded subprocess', () => {
 })
 
 test('modern glob rejects amplified ignore patterns at the same limit as patterns', () => {
-  const sentry = path.dirname(require.resolve('@sentry/bundler-plugins/package.json'))
-  const modernGlob = require(require.resolve('glob', { paths: [sentry] }))
+  const modernGlob = require('glob')
   const payload = Array.from({ length: 14 }, (_, i) => `**/../x${i}/y${i}`).join('/')
   expect(() => modernGlob.globSync('*', { cwd: fixture, ignore: [payload], platform: 'posix' })).toThrow(RangeError)
 })
