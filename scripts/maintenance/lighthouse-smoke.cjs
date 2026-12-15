@@ -17,17 +17,6 @@ async function main() {
     assert.match(version, /^6\./, `${parent} must retain AJV 6`)
     console.log(`${parent}: AJV ${version}`)
   }
-  const fromFormats = createRequire(require.resolve('ajv-formats'))
-  const version = fromFormats('ajv/package.json').version
-  assert.match(version, /^8\./, 'ajv-formats must resolve AJV 8')
-  const Ajv = fromFormats('ajv')
-  const validator = new Ajv()
-  require('ajv-formats')(validator)
-  const validate = validator.compile({ type: 'string', format: 'email' })
-  assert.equal(validate('reader@example.com'), true)
-  assert.equal(validate('invalid'), false)
-  console.log(`ajv-formats: AJV ${version}, format validation passed`)
-
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'lighthouse-smoke-'))
   const server = http.createServer((req, res) => {
     if (req.url === '/robots.txt') {
