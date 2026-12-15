@@ -460,10 +460,10 @@
   resolved "https://registry.npmjs.org/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
-"@clerk/backend@^2.35.0":
-  version "2.35.0"
-  resolved "https://registry.yarnpkg.com/@clerk/backend/-/backend-2.35.0.tgz#e8ff0232e7fddd967ea42aacc5f46b9c5e4f4043"
-  integrity sha512-0tduKDKpl8dtWo05jb2MkY2yogO3dsk3Ej/t8RPLLrdaSL9uN9C79jhgJpeZ7EqmH/jVgsHHEa8NlifrcANNGg==
+"@clerk/backend@^2.36.0":
+  version "2.36.0"
+  resolved "https://registry.yarnpkg.com/@clerk/backend/-/backend-2.36.0.tgz#c98ea8868d9bfaefa69b49d94f87c677b2970b9d"
+  integrity sha512-lfwPiBgRth9+XJuSCZIiBNq3LMVx9rxBJP5vtV6TFYbyp8Sl4215SkQdlBeQU/oVXBxYDBwfSOVggowPu77B0Q==
   dependencies:
     "@clerk/shared" "^3.48.1"
     "@clerk/types" "^4.101.29"
@@ -485,12 +485,12 @@
   dependencies:
     "@clerk/types" "^4.101.29"
 
-"@clerk/nextjs@6.39.11":
-  version "6.39.11"
-  resolved "https://registry.yarnpkg.com/@clerk/nextjs/-/nextjs-6.39.11.tgz#589a8aeac6465e77846591bddab65339550b36c6"
-  integrity sha512-7AofBBq1W8qZPQ3uAFpagHRVM1SaP2ZctgKMtcLlBb4diTXISqgNsUn9ymGIP0F58Mdxss501i1+1h0II54IEg==
+"@clerk/nextjs@6.39.12":
+  version "6.39.12"
+  resolved "https://registry.yarnpkg.com/@clerk/nextjs/-/nextjs-6.39.12.tgz#a86eec858d88b9ec1c006ac71ab211981c076523"
+  integrity sha512-YOHKSFN8iVhJXveX9VBoCDTR76+rMe/vUxTiUWbo7y6gE3Y6lmUYETJC3af4Ocrs7g7b707dLp5APSPXt/IR4A==
   dependencies:
-    "@clerk/backend" "^2.35.0"
+    "@clerk/backend" "^2.36.0"
     "@clerk/clerk-react" "^5.61.12"
     "@clerk/shared" "^3.48.1"
     "@clerk/types" "^4.101.29"
@@ -1798,10 +1798,10 @@
   resolved "https://registry.yarnpkg.com/@vercel/analytics/-/analytics-1.6.1.tgz#b4e16daf445cf6cd365a91e43d86e9e5b3428ddc"
   integrity sha512-oH9He/bEM+6oKlv3chWuOOcp8Y6fo6/PSro8hEkgCW3pu9/OiCXiUpRUogDh3Fs3LH2sosDrx8CxeOLBEE+afg==
 
-"@vercel/cli-config@0.4.0":
-  version "0.4.0"
-  resolved "https://registry.yarnpkg.com/@vercel/cli-config/-/cli-config-0.4.0.tgz#2556206f23b803cb0f41bf2cbb41434d3666afeb"
-  integrity sha512-7+DnWjfcHA/u2FjiPMknhlqZFmJZZq1qS5ziIxNH+3zNBo2U4NQjkJABKDGMZlLBlBLK94RXuA2dceC4SCFumA==
+"@vercel/cli-config@0.5.0":
+  version "0.5.0"
+  resolved "https://registry.yarnpkg.com/@vercel/cli-config/-/cli-config-0.5.0.tgz#3b8bf488fbc6d6f0f772bf67071c203cdb534a94"
+  integrity sha512-ERn+yBAmw/SpMRZnA1CAIUxG2RfA+KbQqLtN41AltXxZSyTDVHfXoZprmXrCVIEQmYdWOQ7grmfyESTAS+K7yA==
   dependencies:
     xdg-app-paths "5.1.0"
     zod "^4.6.6"
@@ -1813,19 +1813,19 @@
   dependencies:
     execa "5.1.1"
 
-"@vercel/functions@^3.12.1":
-  version "3.12.1"
-  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.12.1.tgz#00d5d78165bdd6f906360c1ef59af76bada8b23e"
-  integrity sha512-SuKIj/2jfPFoIOBQVv0EWyVa8gZH2hkzypncDwT7hK9p7LoazDmMSVPtN2Kd5TUPBIT7L7Bz3KwfN0+B2ISJMg==
+"@vercel/functions@^3.13.0":
+  version "3.13.0"
+  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.13.0.tgz#f42640867e389f70c5a34312a0b388300a56ab7d"
+  integrity sha512-Hp0vWFhFGyOPQxtbXFeFIaE1YfY3VBgUD8M5rANGlNF6+E1JuED3nzir56mSWccyTbI8xXOSkp78WTHd3Ds3gg==
   dependencies:
-    "@vercel/oidc" "5.0.1"
+    "@vercel/oidc" "5.1.0"
 
-"@vercel/oidc@5.0.1":
-  version "5.0.1"
-  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-5.0.1.tgz#2898f87d931e52a6b460018ec6a6247a4394aa0b"
-  integrity sha512-AaJchX1vXUOJy8WsBFRqJ0nANcCzyPebYE5tu4Ld6WC0O4/bMQM9C5EmZrI0lrFXdcGcy2QyVmTma8GcncmTTw==
+"@vercel/oidc@5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-5.1.0.tgz#2398ba72bf57118b06d8a3fa0ae068c1ca5ff7d4"
+  integrity sha512-u7jSyOM33gBbBtkEqJ5zt3Nwgzb9g1tupcHiWCYO4D9UugJKS/H6y2xnZoeWJAS5kWMXy6cwOJlfi0bvTgwLtA==
   dependencies:
-    "@vercel/cli-config" "0.4.0"
+    "@vercel/cli-config" "0.5.0"
     "@vercel/cli-exec" "1.1.0"
 
 abab@^2.0.6:
@@ -2685,10 +2685,10 @@ css-select@^5.1.0:
     domutils "^3.0.1"
     nth-check "^2.0.1"
 
-css-what@^6.1.0:
-  version "6.2.2"
-  resolved "https://registry.npmjs.org/css-what/-/css-what-6.2.2.tgz"
-  integrity sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==
+css-what@8.1.0, css-what@^6.1.0:
+  version "8.1.0"
+  resolved "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz#375bd359f9210646abc778dded43e5e15deaee3e"
+  integrity sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==
 
 css.escape@^1.5.1:
   version "1.5.1"
