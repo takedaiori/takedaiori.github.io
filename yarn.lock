@@ -1162,31 +1162,31 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
-"@lhci/cli@^0.17.0":
-  version "0.17.0"
-  resolved "https://registry.yarnpkg.com/@lhci/cli/-/cli-0.17.0.tgz#2e9c13db10b880601b065863dafddd77582e5592"
-  integrity sha512-6DqQqhabIywfEHh2JDhmb+BMekaYXzeojR1Z24mIpN2V5WIraU/sq2+zFw7jf19Z7LS67zZ9sIoKpXM1OyYAow==
+"@lhci/cli@^0.18.0":
+  version "0.18.0"
+  resolved "https://registry.yarnpkg.com/@lhci/cli/-/cli-0.18.0.tgz#1d175ff4e11b986f64f41d66814f37105387bd50"
+  integrity sha512-Y6774RbOx1Dj5sNSt5GDaJAuJySTJOeqM4ec/4kKqpBh79VCXEbv2a+vSg/+A7qIGOd5wJIjXOshw7SH7CezCQ==
   dependencies:
-    "@lhci/utils" "0.17.0"
+    "@lhci/utils" "0.18.0"
     chrome-launcher "^1.2.3"
     compression "^1.8.2"
     debug "^4.4.3"
     express "^4.22.3"
     inquirer "^8.2.7"
-    lighthouse "13.8.0"
+    lighthouse "13.9.0"
     open "^8.4.2"
     proxy-agent "^8.0.2"
     yargs "^15.4.1"
     yargs-parser "^13.1.2"
 
-"@lhci/utils@0.17.0":
-  version "0.17.0"
-  resolved "https://registry.yarnpkg.com/@lhci/utils/-/utils-0.17.0.tgz#e5c434356497be0ef2c72dbce1c4f711f3feda6c"
-  integrity sha512-1egANLV4RewL6w31sWtiBTattSSvjp+GlPz5TMaB10ZR+LyyVAYk9xeyBEV9AVfBvBPkIT9GYyALOrNAYkYbmw==
+"@lhci/utils@0.18.0":
+  version "0.18.0"
+  resolved "https://registry.yarnpkg.com/@lhci/utils/-/utils-0.18.0.tgz#e9d7ad1d309f0dd04688bb0eb64a09c4bb6e0e9c"
+  integrity sha512-ULFybW8p7UlTrihY7/sLKveJiVoSeyYPBqwn7JlwHyq2z/BJfm53MZXj5zNPsZHH6Rwbe4wFSdRXU507iRJPwg==
   dependencies:
     debug "^4.4.3"
     js-yaml "^5.5.0"
-    lighthouse "13.8.0"
+    lighthouse "13.9.0"
     tree-kill "^1.2.2"
 
 "@matejmazur/react-katex@^3.1.3":
@@ -1266,10 +1266,10 @@
     "@napi-rs/canvas-win32-arm64-msvc" "0.1.100"
     "@napi-rs/canvas-win32-x64-msvc" "0.1.100"
 
-"@netlify/plugin-nextjs@^5.16.11":
-  version "5.16.11"
-  resolved "https://registry.yarnpkg.com/@netlify/plugin-nextjs/-/plugin-nextjs-5.16.11.tgz#54d27c2f1f30a2f1ebdba73878fa39fa76275ed7"
-  integrity sha512-6ckqzvI65l1vCT5AN/8XwCNODlMV1PQ8bhUMcr0k2cCI/senF0cYhDV/bpgc9UUXa/isEZCuQY+cTXPMSiX7Mw==
+"@netlify/plugin-nextjs@^5.16.12":
+  version "5.16.12"
+  resolved "https://registry.yarnpkg.com/@netlify/plugin-nextjs/-/plugin-nextjs-5.16.12.tgz#db74a4d5e143e3a6f79bd1bb3e8032a56cb294bc"
+  integrity sha512-NTRVwAdRMSs0zFRLOw0J9W4StYz3t1ctI1Vr1kQLOVkdGybcX0fKItF72SxT1IJ/Jg72wNDPsQIkEOzEDz5GPg==
 
 "@next/bundle-analyzer@15.5.29":
   version "15.5.29"
@@ -1364,10 +1364,10 @@
     "@types/node-fetch" "^2.5.10"
     node-fetch "^2.6.1"
 
-"@paulirish/trace_engine@0.0.71":
-  version "0.0.71"
-  resolved "https://registry.yarnpkg.com/@paulirish/trace_engine/-/trace_engine-0.0.71.tgz#2d9f8deda265fd9f5b05d632175cc23a658c62fd"
-  integrity sha512-ZFpecFPFcPAVe730zApSMz/4HbMn74gRy/lbyyc3yaf67Hq4eEuNHzZtUmgSW+htgV+d+oClZ+ca0HuFewchBQ==
+"@paulirish/trace_engine@0.0.72":
+  version "0.0.72"
+  resolved "https://registry.yarnpkg.com/@paulirish/trace_engine/-/trace_engine-0.0.72.tgz#1eac2a1875cbe00421e3c36a2a3fc94189bb4479"
+  integrity sha512-vXa1/bHXrQWz2/C6P79/ZQVp3X+dxLjzp1RmEjOWGi+WkiJUdjH9qgRzxs25Dct5wD2WQcmz8IqJ4M+GtEHDDQ==
   dependencies:
     third-party-web "*"
 
@@ -2932,10 +2932,10 @@ devtools-protocol@0.0.1704951:
   resolved "https://registry.npmjs.org/devtools-protocol/-/devtools-protocol-0.0.1704951.tgz#7b3498c215bbaf94b9a042a745bf84894274faf9"
   integrity sha512-GQhQOs9u/Mvm1zMtJIH872JS4AskuZdUSsPNPk4ChahtWAUqgz6atEtIsMt+nO7MqF1Ic4HxII/k8Cu36JivNg==
 
-devtools-protocol@0.0.1766765:
-  version "0.0.1766765"
-  resolved "https://registry.yarnpkg.com/devtools-protocol/-/devtools-protocol-0.0.1766765.tgz#b79c1b4a0dca52e9b552353922e081e936d7ce88"
-  integrity sha512-WSFivu4hU2A9JoLVD3xjGxP/uEqvj4LPx8bRworwGs+ciVcpHibtTAZ8kEigvxWvJ5Uc8uRIW7pKqUZGXNO8wQ==
+devtools-protocol@0.0.1774225:
+  version "0.0.1774225"
+  resolved "https://registry.yarnpkg.com/devtools-protocol/-/devtools-protocol-0.0.1774225.tgz#2a27b472cc14e2f53759a43a264169658efa4b26"
+  integrity sha512-X9D9Ybd8RllQV7V4xiCr8zFTIZ9whUGBMLY1W9BzuYyXutuega2dItwDu3ArxMz6h7yyiOVh3FIQVPEDJ32DSw==
 
 didyoumean@^1.2.2:
   version "1.2.2"
@@ -4052,10 +4052,10 @@ hasown@^2.0.4:
   dependencies:
     function-bind "^1.1.2"
 
-highlight.js@^11.12.0:
-  version "11.12.0"
-  resolved "https://registry.yarnpkg.com/highlight.js/-/highlight.js-11.12.0.tgz#470d918fd556a76debc40fe5e4b540b6b9cb9890"
-  integrity sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg==
+highlight.js@^11.13.0:
+  version "11.13.0"
+  resolved "https://registry.yarnpkg.com/highlight.js/-/highlight.js-11.13.0.tgz#f79d6c17aa766f84c6c5d972b5efd1ca4231b906"
+  integrity sha512-eyn4tCkC3kKevzvqd8cCxa2q32BRvWj9unB3+4X+2O1JYYuet+bOcKi5eSmnj/T4efffovvinVoYZa0qO/PgQw==
 
 html-encoding-sniffer@^3.0.0:
   version "3.0.0"
@@ -5001,9 +5001,9 @@ jiti@^1.21.7:
   resolved "https://registry.yarnpkg.com/jiti/-/jiti-1.21.7.tgz#9dd81043424a3d28458b193d965f0d18a2300ba9"
   integrity sha512-/imKNG4EbWNrVjoNC/1H5/9GFy+tqjGBHCaSsN+P2RnPqjsLmv6UD3Ej+Kj8nBWaRAwyk7kK5ZUc+OEatnTR3A==
 
-jpeg-js@^0.4.1:
+jpeg-js@^0.4.4:
   version "0.4.4"
-  resolved "https://registry.npmmirror.com/jpeg-js/-/jpeg-js-0.4.4.tgz"
+  resolved "https://registry.yarnpkg.com/jpeg-js/-/jpeg-js-0.4.4.tgz#a9f1c6f1f9f0fa80cdb3484ed9635054d28936aa"
   integrity sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg==
 
 js-cookie@3.0.7, js-cookie@^3.0.7:
@@ -5189,28 +5189,28 @@ lighthouse-stack-packs@1.12.3:
   resolved "https://registry.yarnpkg.com/lighthouse-stack-packs/-/lighthouse-stack-packs-1.12.3.tgz#6019a89fc73e0da9bc365a3a48629a193fbebf00"
   integrity sha512-d8IsOpE83kbANgnM+Tp8+x6HcMpX9o2ITBiUERssgzAIFdZCQzs/f4k6D0DLQTE59enml9mbAOU52Wu35exWtg==
 
-lighthouse@13.8.0:
-  version "13.8.0"
-  resolved "https://registry.yarnpkg.com/lighthouse/-/lighthouse-13.8.0.tgz#fe3191502b89674a12fb724382d7b947e5ad3e8b"
-  integrity sha512-yd9dUvJBknPUZlFesuIy0HcZnEn8Vwt4GRVIUljnRUMq5fd5a/JvlLLP2wiLVvPJ1J9Od7EKuU57BaJ0g0bWcQ==
+lighthouse@13.9.0:
+  version "13.9.0"
+  resolved "https://registry.yarnpkg.com/lighthouse/-/lighthouse-13.9.0.tgz#3e3f92f903ca8755d5d51b08d46f679413c24d6c"
+  integrity sha512-bMa67zk4q9L+ScKTtCtsIS4WyCkXgmN301fmzcnxajqSAQGhTXs6qvv3fEu2gfcHGqJxk6+NJsPdDxAJrYfiEA==
   dependencies:
-    "@paulirish/trace_engine" "0.0.71"
+    "@paulirish/trace_engine" "0.0.72"
     axe-core "4.14.1"
     chrome-launcher "^1.2.3"
     configstore "8.0.0"
     csp_evaluator "1.1.8"
     debug "4.4.3"
-    devtools-protocol "0.0.1766765"
+    devtools-protocol "0.0.1774225"
     enquirer "2.4.1"
     http-link-header "1.1.4"
     intl-messageformat "^12.1.5"
     js-library-detector "6.7.0"
     lighthouse-stack-packs "1.12.3"
-    puppeteer-core "^26.1.0"
+    puppeteer-core "^26.2.0"
     robots-parser "3.0.1"
-    speedline-core "1.4.3"
+    speedline-core "1.5.0"
     third-party-web "^0.30.0"
-    tldts-icann "^7.6.6"
+    tldts-icann "^7.6.9"
     yargs "^18.2.0"
     yargs-parser "22.0.0"
 
@@ -5314,10 +5314,10 @@ marked-highlight@^2.2.4:
   resolved "https://registry.yarnpkg.com/marked-highlight/-/marked-highlight-2.2.4.tgz#e8d9a3b9ab8cdba8c255a5bcca9d922716befa5e"
   integrity sha512-PZxisNMJDduSjc0q6uvjsnqqHCXc9s0eyzxDO9sB1eNGJnd/H1/Fu+z6g/liC1dfJdFW4SftMwMlLvsBhUPrqQ==
 
-marked@^18.4.1:
-  version "18.4.1"
-  resolved "https://registry.yarnpkg.com/marked/-/marked-18.4.1.tgz#6995c1640ccf109ace4100492d8224187d9f14ea"
-  integrity sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA==
+marked@^18.4.2:
+  version "18.4.2"
+  resolved "https://registry.yarnpkg.com/marked/-/marked-18.4.2.tgz#ba1522a70188a1dd59123e43b336da492ffbc64b"
+  integrity sha512-EHujIgGWudiac7qfNcbxZNaxyQej0dGsZhcxGzbnO4HeqaAntrvOnVE5RGrDRMMLjnmooblSINei/xD05Ma0wQ==
 
 marky@^1.2.2:
   version "1.3.0"
@@ -6005,14 +6005,14 @@ postcss-value-parser@^4.0.0, postcss-value-parser@^4.2.0:
   resolved "https://registry.npmmirror.com/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz"
   integrity sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==
 
-postcss@8.4.31, postcss@^8.4.23, postcss@^8.4.47, postcss@^8.5.34:
-  version "8.5.34"
-  resolved "https://registry.npmjs.org/postcss/-/postcss-8.5.34.tgz#2c831942dc7c6896aa87e891e6e38c8f56f02c3f"
-  integrity sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==
+postcss@8.4.31, postcss@^8.4.23, postcss@^8.4.47, postcss@^8.5.35:
+  version "8.5.35"
+  resolved "https://registry.yarnpkg.com/postcss/-/postcss-8.5.35.tgz#ca6d3988e25df51374f02e983615dcf48f3f3e4c"
+  integrity sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==
   dependencies:
     nanoid "^3.3.20"
     picocolors "^1.1.1"
-    source-map-js "^1.2.4"
+    source-map-js "^1.3.0"
 
 prelude-ls@^1.2.1:
   version "1.2.1"
@@ -6026,10 +6026,10 @@ prettier-linter-helpers@^1.0.1:
   dependencies:
     fast-diff "^1.1.2"
 
-prettier@^3.10.2:
-  version "3.10.2"
-  resolved "https://registry.yarnpkg.com/prettier/-/prettier-3.10.2.tgz#b5cecbafb490b54f749723ca735ee3407a5834c9"
-  integrity sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==
+prettier@^3.10.3:
+  version "3.10.3"
+  resolved "https://registry.yarnpkg.com/prettier/-/prettier-3.10.3.tgz#8f1122175905f7538bb46dd98520d4c256a97431"
+  integrity sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==
 
 pretty-format@^27.0.2:
   version "27.5.1"
@@ -6115,7 +6115,7 @@ punycode@^2.1.0, punycode@^2.1.1, punycode@^2.3.1:
   resolved "https://registry.npmmirror.com/punycode/-/punycode-2.3.1.tgz"
   integrity sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==
 
-puppeteer-core@^25.16.0, puppeteer-core@^26.1.0:
+puppeteer-core@^25.16.0, puppeteer-core@^26.2.0:
   version "25.16.0"
   resolved "https://registry.npmjs.org/puppeteer-core/-/puppeteer-core-25.16.0.tgz#1f5bd85206903e87af8674e8e7b6f7db89b6a7c0"
   integrity sha512-VA5Pf54N8shfopNkZZXCdiiwfnnY8ZJYAMqFQRhlH5mGUhfwf53Ar770GPtdpTDLUqvQeYpIBtC9/G2Jij2IJw==
@@ -6768,9 +6768,9 @@ socks@^2.8.3:
     ip-address "^10.1.1"
     smart-buffer "^4.2.0"
 
-source-map-js@^1.2.4:
+source-map-js@^1.3.0:
   version "1.3.0"
-  resolved "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz#4456112bd033ae3ed9feaa584bec4f08a409b727"
+  resolved "https://registry.yarnpkg.com/source-map-js/-/source-map-js-1.3.0.tgz#4456112bd033ae3ed9feaa584bec4f08a409b727"
   integrity sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==
 
 source-map-support@0.5.13:
@@ -6786,14 +6786,13 @@ source-map@^0.6.0, source-map@^0.6.1, source-map@~0.6.1:
   resolved "https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz"
   integrity sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==
 
-speedline-core@1.4.3:
-  version "1.4.3"
-  resolved "https://registry.yarnpkg.com/speedline-core/-/speedline-core-1.4.3.tgz#4d6e7276e2063c2d36a375cb25a523ac73475319"
-  integrity sha512-DI7/OuAUD+GMpR6dmu8lliO2Wg5zfeh+/xsdyJZCzd8o5JgFUjCeLsBDuZjIQJdwXS3J0L/uZYrELKYqx+PXog==
+speedline-core@1.5.0:
+  version "1.5.0"
+  resolved "https://registry.yarnpkg.com/speedline-core/-/speedline-core-1.5.0.tgz#9dec50028682b6c94a2068ca171d547426688702"
+  integrity sha512-9aFKBzcyKkQ5eedwGMrTWCyrTzceSK9S42MwmJzZmupJVz5IuKyQEaoZ8mciRU93klKIlsjdVXSEJtEYcNpk7A==
   dependencies:
-    "@types/node" "*"
     image-ssim "^0.2.0"
-    jpeg-js "^0.4.1"
+    jpeg-js "^0.4.4"
 
 spin.js@^2.3.2:
   version "2.3.2"
@@ -7159,17 +7158,17 @@ tinyglobby@^0.2.11:
     fdir "^6.5.0"
     picomatch "^4.0.4"
 
-tldts-core@^7.6.8:
-  version "7.6.8"
-  resolved "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.8.tgz#b1f5f4890d0fd9f68ab25b3c2214d62f2b18e05a"
-  integrity sha512-CChhaCa8RBvOIB7nSEntIWHyh9OBUr0ZrrBEDRhBf8BqCeXqzZcDQMEArtwdMRPrgWNXNMburI7RbkPnrcaKQg==
+tldts-core@^7.6.10:
+  version "7.6.10"
+  resolved "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.10.tgz#0d7de37dec73aeac392f24e38c320153fa8dcbda"
+  integrity sha512-vzgx1/xfJPXPeq9CsQn1iWvAAlwRiMuy62EXUNo8Sxgb5T2BHKhSt0uFLmx0OCTIECZS5qwaRz1IdolM4UneRA==
 
-tldts-icann@^7.6.6:
-  version "7.6.8"
-  resolved "https://registry.yarnpkg.com/tldts-icann/-/tldts-icann-7.6.8.tgz#500792e5816193c20f97556e3d9ad50d9385cfb0"
-  integrity sha512-e2DkJSXJWTry2jGk1aG6bKMMxsIjB4MwA7pbGNN4nR/SVOO/8G7XJi2FYEOKL7OWgKeqmNgbcICCNmcf8ylcXQ==
+tldts-icann@^7.6.9:
+  version "7.6.10"
+  resolved "https://registry.yarnpkg.com/tldts-icann/-/tldts-icann-7.6.10.tgz#bc62b79138e8d6e8416355676ec2dbad20d256c2"
+  integrity sha512-yKBxFUjq/R9FYT+01rzRsmI7ao3MkNf9bc9aHBxXVrGWErT7/f6jMktJk3/mGjLvdQYlngVSwBELFwKu3VRE4A==
   dependencies:
-    tldts-core "^7.6.8"
+    tldts-core "^7.6.10"
 
 tmp@^0.2.7:
   version "0.2.7"
