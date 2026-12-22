@@ -1266,10 +1266,10 @@
     "@napi-rs/canvas-win32-arm64-msvc" "0.1.100"
     "@napi-rs/canvas-win32-x64-msvc" "0.1.100"
 
-"@netlify/plugin-nextjs@^5.16.12":
-  version "5.16.12"
-  resolved "https://registry.yarnpkg.com/@netlify/plugin-nextjs/-/plugin-nextjs-5.16.12.tgz#db74a4d5e143e3a6f79bd1bb3e8032a56cb294bc"
-  integrity sha512-NTRVwAdRMSs0zFRLOw0J9W4StYz3t1ctI1Vr1kQLOVkdGybcX0fKItF72SxT1IJ/Jg72wNDPsQIkEOzEDz5GPg==
+"@netlify/plugin-nextjs@^5.16.13":
+  version "5.16.13"
+  resolved "https://registry.yarnpkg.com/@netlify/plugin-nextjs/-/plugin-nextjs-5.16.13.tgz#c16358996311872c6b228773c4283138ebc21e0d"
+  integrity sha512-qJnqOmaSP+yVrulyqXP/N0xQ2ktj1PFJ2LwrmJM4fb688BuXpCDNiAE/86SSYPA5N4TlRi10NlNEc3cbsSaZtw==
 
 "@next/bundle-analyzer@15.5.31":
   version "15.5.31"

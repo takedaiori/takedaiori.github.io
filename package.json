@@ -91,7 +91,7 @@
   },
   "devDependencies": {
     "@lhci/cli": "^0.18.0",
-    "@netlify/plugin-nextjs": "^5.16.12",
+    "@netlify/plugin-nextjs": "^5.16.13",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^14.1.2",
     "@testing-library/user-event": "^14.6.15",
