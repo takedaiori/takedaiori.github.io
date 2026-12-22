@@ -1271,10 +1271,10 @@
   resolved "https://registry.yarnpkg.com/@netlify/plugin-nextjs/-/plugin-nextjs-5.16.11.tgz#54d27c2f1f30a2f1ebdba73878fa39fa76275ed7"
   integrity sha512-6ckqzvI65l1vCT5AN/8XwCNODlMV1PQ8bhUMcr0k2cCI/senF0cYhDV/bpgc9UUXa/isEZCuQY+cTXPMSiX7Mw==
 
-"@next/bundle-analyzer@15.5.29":
-  version "15.5.29"
-  resolved "https://registry.yarnpkg.com/@next/bundle-analyzer/-/bundle-analyzer-15.5.29.tgz#349d9b4c8933fa4cae17b83a0479dd2f33cbc399"
-  integrity sha512-DeAHGxgoIfNE8B7RcLNQ91ObB+Pzb+ZMmTXzqltzZnjbE1hJ1sSyZWq3zKXQr9sYN72xKU4njGaCKsque8rd5Q==
+"@next/bundle-analyzer@15.5.31":
+  version "15.5.31"
+  resolved "https://registry.yarnpkg.com/@next/bundle-analyzer/-/bundle-analyzer-15.5.31.tgz#79ca12600667ebff01b171be82ad1bc1006d3126"
+  integrity sha512-V6frzj7K2963ypPLV7DVPACAKqp3ztuCrH/ipaeWbhH8VCFt7gAWp6Breq5xfCCZaZPVPi2DhLznG33XFNRtTw==
   dependencies:
     webpack-bundle-analyzer "4.10.1"
 
