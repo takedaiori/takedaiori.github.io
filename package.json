@@ -126,6 +126,8 @@
   },
   "resolutions": {
     "parse5": "8.1.1",
+    "domutils": "4.1.0",
+    "critters/css-select": "7.0.0",
     "critters/css-select/css-what": "8.1.0",
     "sucrase/**/picomatch": "4.0.7",
     "axios": ">=0.21.1",
