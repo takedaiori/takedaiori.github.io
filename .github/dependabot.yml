@@ -15,6 +15,14 @@ updates:
           - '@testing-library/user-event'
           - 'eslint-plugin-prettier'
         update-types: [patch]
+      # Validate these API clients together. Security updates stay separate.
+      api-clients:
+        applies-to: version-updates
+        dependency-type: production
+        patterns:
+          - 'axios'
+          - '@supabase/supabase-js'
+        update-types: [minor, patch]
       dev-dependencies:
         dependency-type: development
         patterns:

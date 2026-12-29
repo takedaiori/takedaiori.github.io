@@ -6,6 +6,14 @@ Only patch updates to existing `@testing-library/user-event` and `eslint-plugin-
 
 If a required check is pending, the run stops before export; completion of the other workflow retries eligibility. An already successful export on the exact head skips duplicate validation. Manual PR-number runs provide a retry after failures. Failed exports never reach the merge job. Changes to PR head SHA invalidate the merge attempt.
 
+## Merging green dependency PRs
+
+The weekly `api-clients` group combines minor and patch updates to Axios and Supabase when both are due. Security updates stay outside this group. If a grouped update fails, isolate the packages before retrying.
+
+For an owner-authorized merge, review the version changes and lockfile diff once. Confirm that Dependabot opened the PR in this repository against `main`. Check for unexpected package sources, new dependencies, breaking changes, changes outside the planned updates and unresolved reviews. Investigate any exceptions before merging.
+
+When the branch is current and all required checks and the full site export have passed on the current revision, merge directly through GitHub. There is no need to rerun successful checks or publish a preview. For API merges, supply the reviewed head SHA. If the head changes, review the delta. If GitHub requires a branch update, let Dependabot sync with `main` and wait for fresh results. Recheck remaining PRs after each merge. The API client group still requires a manual merge decision and manual Pages deployment.
+
 ## Cache setup
 
 Yarn package downloads are cached immediately. No raw Notion or webpack data is uploaded to Actions cache. Optional AES-256-GCM encrypted caching persists webpack files and only versioned Notion page-block entries; transient metadata, locks and sessions are excluded. Both the archive and page entries expire after six hours. Invalid, old, missing or wrong-key cache falls back to a clean build. All pages are still rendered, and published metadata is fetched freshly. Cache reuse is not ISR.
