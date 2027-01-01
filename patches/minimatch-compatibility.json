@@ -1,6 +1,6 @@
 {
-  "version": "11.0.10",
-  "file": "dist/commonjs/index.js",
-  "original": "3a1b002635ceba395e129af8cb390d6d85da6ff3009fdec6d6eddc33faa6257d",
-  "patched": "145a33c5c2f645a3e9dcc55a126366ae1c77388bb8943339204d89cfac38101a"
+  "version": "11.0.33",
+  "file": "dist/commonjs/index.min.js",
+  "original": "d5b1d263cd88e53ad1f0db1753dde1053cc99c25d74c81debf810a12d8bd669b",
+  "patched": "79d12b25b31042feb148dfafd427d36b5923af4cefc9383d11c905fa80275c3e"
 }
