@@ -16,7 +16,7 @@ beforeAll(() => {
 })
 afterAll(() => fs.rmSync(fixture, { recursive: true, force: true }))
 test('fixed engine supports callable CommonJS and modern named exports', () => {
-  expect(require('minimatch/package.json').version).toBe('11.0.10')
+  expect(require('minimatch/package.json').version).toBe('11.0.33')
   expect(typeof matcher).toBe('function')
   expect(matcher('src/a.js', '{src,test}/**/*.js')).toBe(true)
   expect(matcher('docs/a.md', '{src,test}/**/*.js')).toBe(false)
@@ -27,7 +27,7 @@ test('both TypeScript parser chains resolve the same fixed engine', () => {
   for (const owner of ['@typescript-eslint/parser', 'eslint-config-next']) {
     const directory = path.dirname(require.resolve(`${owner}/package.json`))
     const estree = path.dirname(require.resolve('@typescript-eslint/typescript-estree/package.json', { paths: [directory] }))
-    expect(require(require.resolve('minimatch/package.json', { paths: [estree] })).version).toBe('11.0.10')
+    expect(require(require.resolve('minimatch/package.json', { paths: [estree] })).version).toBe('11.0.33')
     expect(require(require.resolve('minimatch', { paths: [estree] })).minimatch('docs/a.md', '{src,test}/**/*.ts')).toBe(false)
   }
 })
@@ -72,7 +72,7 @@ test('no installed package retains minimatch older than the fixed release', () =
   }
   scan(path.join(process.cwd(), 'node_modules'))
   expect(versions.length).toBeGreaterThan(0)
-  expect(new Set(versions)).toEqual(new Set(['11.0.10']))
+  expect(new Set(versions)).toEqual(new Set(['11.0.33']))
 })
 test('legacy async glob and Next lint glob preserve the file selection', async () => {
   const pattern = '{lib,components}/**/*.{js,cjs}'

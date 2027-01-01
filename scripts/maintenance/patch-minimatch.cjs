@@ -12,13 +12,20 @@ function patch(directory) {
   if (metadata.version !== manifest.version) throw Error('Review minimatch compatibility for changed upstream version')
   const file = path.join(directory, manifest.file)
   const source = fs.readFileSync(file, 'utf8')
-  if (digest(source) === manifest.patched) return
-  if (digest(source) !== manifest.original || digest(source + suffix) !== manifest.patched) throw Error('Unexpected minimatch source')
-  fs.writeFileSync(file, source + suffix)
+  const alreadyPatched = digest(source) === manifest.patched
+  if (!alreadyPatched && (digest(source) !== manifest.original || digest(source + suffix) !== manifest.patched)) throw Error('Unexpected minimatch source')
+  const entry = metadata.exports?.['.']
+  if (entry?.require?.default !== './' + manifest.file || entry.import?.default !== './dist/esm/index.min.js') throw Error('Unexpected minimatch exports')
+  // Node 22+ can select module-sync before require. Prefer CommonJS only for require().
+  if (Object.keys(entry)[0] !== 'require') {
+    metadata.exports['.'] = { require: entry.require, ...entry }
+    fs.writeFileSync(path.join(directory, 'package.json'), JSON.stringify(metadata, null, 2) + '\n')
+  }
+  if (!alreadyPatched) fs.writeFileSync(file, source + suffix)
 }
 function patchGlob(directory) {
   const metadata = JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8'))
-  if (metadata.version !== '14.0.6') throw Error('Review glob compatibility for changed upstream version')
+  if (metadata.version !== '14.0.9') throw Error('Review glob compatibility for changed upstream version')
   const file = path.join(directory, 'dist/commonjs/index.min.js')
   const source = fs.readFileSync(file, 'utf8')
   const adapter = `
@@ -37,7 +44,7 @@ function globCompat(pattern, options, callback) {
 module.exports = Object.defineProperties(globCompat, Object.getOwnPropertyDescriptors(upstreamGlob))
 `
   const original = source.endsWith(adapter) ? source.slice(0, -adapter.length) : source
-  if (digest(original) !== 'af628972a0c7868f99d08fe9ca05ebe84680044b2d92baea7e9c6c174d7d2640') throw Error('Unexpected glob source')
+  if (digest(original) !== 'edc112b806c606f2d60992c72aa31497b4e93a7ca86607892e70efca7743acec') throw Error('Unexpected glob source')
   if (original === source) fs.writeFileSync(file, source + adapter)
 }
 function patchInstalled() {
