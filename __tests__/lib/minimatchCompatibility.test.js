@@ -106,3 +106,14 @@ test('modern glob rejects amplified ignore patterns at the same limit as pattern
   const payload = Array.from({ length: 14 }, (_, i) => `**/../x${i}/y${i}`).join('/')
   expect(() => modernGlob.globSync('*', { cwd: fixture, ignore: [payload], platform: 'posix' })).toThrow(RangeError)
 })
+
+test('glob supports legacy callbacks and the modern promise API', async () => {
+  const glob = require('glob')
+  const options = { cwd: fixture, nodir: true, ignore: '**/node_modules/**' }
+  const [pattern, expected] = Object.entries(baseline.paths)[0]
+  const matches = await new Promise((resolve, reject) => {
+    glob(pattern, options, (error, files) => error ? reject(error) : resolve(files))
+  })
+  expect(matches.sort()).toEqual(expected)
+  expect((await glob.glob(pattern, options)).sort()).toEqual(expected)
+})

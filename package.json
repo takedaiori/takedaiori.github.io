@@ -155,7 +155,7 @@
     "basic-ftp": "^6.2.1",
     "minimatch": "11.0.33",
     "cross-spawn": "7.1.1",
-    "glob": "14.0.9"
+    "glob": "15.0.21"
   },
   "bugs": {
     "url": "https://github.com/notionnext-org/NotionNext/issues",
